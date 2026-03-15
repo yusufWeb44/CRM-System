@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <script src="/js/color-modes.js"></script>
+    <link
+      rel="stylesheet"
+      href="/bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"
+    />
+    <link rel="shortcut icon" href="/img/avatar.png" type="image/x-icon" />
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Profile</title>
+
+    <link href="/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/dark-light.css" />
+
+    <!-- Custom styles for this template -->
+    <link href="/css/sidebars.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/myStyle.css" />
+  </head>
+  <body>
+    <%- include('../Components/dark-light.ejs') %>
+
+    <main class="d-flex flex-nowrap">
+      <%- include('../Components/sidebar.ejs', {currentPage: "profile"}) %>
+
+      <section class="main-content">
+        <%- include('../Components/navbar.ejs') %>
+
+        <div class="container mt-5">
+          <div class="row justify-content-center">
+            <div class="col-md-8">
+              <div class="card shadow-sm border-0">
+                <div class="card-body text-center p-5">
+                  <h3 class="mb-4">My Profile Settings</h3>
+                  
+                  <form action="/update-profile" method="post" enctype="multipart/form-data">
+                    <div class="mb-4 d-flex flex-column align-items-center">
+                      <div class="position-relative mb-3">
+                        <img id="profileImagePreview" src="<%= user.profileImage ? user.profileImage : '/img/avatar.png' %>" alt="Avatar" width="180" height="180" class="rounded-circle shadow" style="object-fit: cover; border: 4px solid var(--bs-card-border-color);" />
+                      </div>
+                      <label class="btn btn-outline-primary" for="avatarUpload">
+                        <i class="bi bi-camera"></i> Change Avatar
+                      </label>
+                      <input name="avatar" style="display: none;" id="avatarUpload" type="file" accept="image/*">
+                    </div>
+
+                    <div class="text-start mb-4">
+                      <table class="table table-borderless table-striped">
+                        <tbody>
+                          <tr>
+                            <th scope="row" class="text-muted">Username</th>
+                            <td class="fw-bold fs-5"><%= user.username %></td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="text-muted">Email Address</th>
+                            <td class="fw-bold fs-5"><%= user.email %></td>
+                          </tr>
+                          <tr>
+                            <th scope="row" class="text-muted">Total Customers</th>
+                            <td class="fw-bold fs-5"><%= user.customerInfo.length %></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                      <button type="submit" class="btn btn-primary btn-lg rounded-pill shadow-sm">
+                        <i class="bi bi-save me-2"></i>Save Profile
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/sidebars.js"></script>
+    <script src="/js/main.js"></script>
+    <script>
+      const avatarUpload = document.getElementById('avatarUpload');
+      const profileImagePreview = document.getElementById('profileImagePreview');
+      avatarUpload.addEventListener('change', function(event) {
+        if (event.target.files && event.target.files[0]) {
+          profileImagePreview.src = URL.createObjectURL(event.target.files[0]);
+        }
+      });
+    </script>
+  </body>
+</html>

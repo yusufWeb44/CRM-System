@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap');
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bs-body-bg);
+}
+
+h1, h2, h3, h4, .navbar-brand {
+  font-family: 'Outfit', sans-serif;
+}
+
+#emailError,
+#passwordError {
+  color: #ff5d79;
+  margin-left: 0.4rem;
+  font-weight: 600;
+}
+
+
+.bi-lightning-charge::before{
+  margin-right: 1rem;
+  font-size: 1.9rem;
+}
+
+
+/* SIDEBAR */
+.sidebar{
+  width: 280px;
+  transition: 0.3s;
+}
+
+.small-sidebar{
+  width: 77px;
+}
+
+.small-sidebar .sidebar-text{
+  display: none;
+}
+
+
+/* Logo */
+.bi-lightning-charge{
+ 
+  transition: 1s;
+  margin-top: 0.5rem;
+}
+
+.small-sidebar .bi-lightning-charge{
+ 
+  margin-top: 2.5rem;
+}
+
+
+.small-sidebar .bi-x-circle::before {
+  content: "\F134";
+  transition: 1s;
+}
+
+
+.small-sidebar .bi-lightning-charge::before {
+  content: "\F46C";
+  transform: rotateY(360deg);
+  transition: 1s;
+  margin-left: 0.55rem;
+}
+
+
+
+.bi-x-circle{
+  font-size: 1.4rem;
+  transition: 0.25s;
+  color: #adb5bd;
+}
+
+
+.bi-x-circle:hover{
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+/* Offcanvas Sidebar styling */
+.offcanvas-sidebar {
+    width: 280px !important;
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.main-content {
+    transition: margin-left 0.3s ease;
+    width: 100%;
+}
+
+@media (min-width: 992px) {
+    .main-content {
+        margin-left: 280px;
+        width: calc(100% - 280px);
+    }
+    .offcanvas-sidebar {
+        transform: none !important;
+        visibility: visible !important;
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1040;
+    }
+    .sidebar-toggle-btn {
+        display: none !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .main-content {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    .navbar-brand {
+        font-size: 1.25rem;
+    }
+    .sidebar-toggle-btn {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.5rem;
+    }
+}
+
+/* Tablet Refinements */
+@media (min-width: 768px) and (max-width: 991px) {
+    .container-fluid {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+}
+
+/* Premium Card Effects */
+.card {
+    border: none;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive Table Adjustments */
+.table-responsive {
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+.btn-group-sm > .btn, .btn-sm {
+    padding: .25rem .5rem;
+    font-size: .875rem;
+}
+
+

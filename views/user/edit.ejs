@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+
+<head>
+  <script src="/js/color-modes.js"></script>
+  <link rel="stylesheet" href="/bootstrap-icons-1.10.5/font/bootstrap-icons.min.css" />
+  <link rel="shortcut icon" href="/img/avatar.png" type="image/x-icon">
+
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="" />
+  <meta name="author" content="Mark Otto, Jacob Thornton, and Bootstrap contributors" />
+  <meta name="generator" content="Hugo 0.112.5" />
+  <title>Edit page</title>
+
+  <link href="/css/bootstrap.min.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/dark-light.css">
+
+
+  <!-- Custom styles for this template -->
+  <link href="/css/sidebars.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/myStyle.css" />
+</head>
+
+<body>
+  <%- include('../Components/dark-light.ejs') %>
+
+    <main class="d-flex flex-nowrap">
+      <%- include('../Components/sidebar.ejs', {currentPage: "edit" }) %>
+
+
+        <section class="main-content">
+          <%- include('../Components/navbar.ejs') %>
+
+
+            <nav class="px-2 mt-4 d-flex flex-wrap justify-content-between" aria-label="breadcrumb">
+              <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a class="text-decoration-none fw-semibold" href="/home"><i
+                      class="bi bi-house-door me-1"></i>Home</a></li>
+                <li class="breadcrumb-item active text-body-secondary" aria-current="page">Edit: <%= obj.firstName %>
+                    <%= obj.lastName %>
+                </li>
+              </ol>
+
+
+              <p class="me-md-5 mb-0 text-body-secondary small"> <span class="fw-medium">Customer ID:</span>
+                <code><%= obj._id %></code>
+              </p>
+            </nav>
+
+
+
+
+
+
+
+
+            <div class="container-fluid py-4 px-md-5">
+              <div class="row justify-content-center">
+                <div class="col-12">
+                  <div class="card shadow-lg border-0 overflow-hidden">
+                    <!-- Header Banner -->
+                    <div class="bg-primary bg-opacity-10 p-4 p-md-5 border-bottom border-primary border-opacity-10">
+                      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+                        <div class="d-flex align-items-center">
+                          <div class="bg-primary text-white rounded-3 d-flex align-items-center justify-content-center me-4 shadow" style="width: 64px; height: 64px;">
+                            <i class="bi bi-person-gear fs-2"></i>
+                          </div>
+                          <div>
+                            <h2 class="h3 mb-1 fw-bold">Edit Customer Profile</h2>
+                            <p class="text-secondary mb-0">Modifying profile for <span class="text-primary fw-semibold"><%= obj.firstName %> <%= obj.lastName %></span></p>
+                          </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                          <a href="/view/<%= obj._id %>" class="btn btn-outline-primary px-3 fw-semibold">
+                            <i class="bi bi-eye me-2"></i>Preview Profile
+                          </a>
+                          <div class="bg-body-tertiary px-3 py-2 rounded border small text-muted d-none d-sm-block">
+                            <i class="bi bi-clock-history me-2"></i>Updated <%= moment(obj.updatedAt).fromNow() %>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="px-4 px-md-5 mt-4">
+                      <%- include('../Components/alerts.ejs') %>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5 pt-0">
+                      <form action="/edit/<%= obj._id %>?_method=PUT" method="post" class="needs-validation" novalidate>
+                        
+                        <!-- Section: Personal Information -->
+                        <div class="section-container mb-5">
+                          <div class="d-flex align-items-center mb-4 border-bottom pb-2">
+                            <div class="bg-secondary bg-opacity-10 text-secondary rounded-circle p-2 me-3">
+                              <i class="bi bi-person-lines-fill"></i>
+                            </div>
+                            <h5 class="mb-0 fw-bold">Personal Information</h5>
+                          </div>
+                          
+                          <div class="row g-4">
+                            <div class="col-md-6 col-lg-4">
+                              <label for="inputfirstName4" class="form-label small fw-bold text-uppercase text-muted ls-wide">First Name</label>
+                              <div class="input-group">
+                                <span class="input-group-text bg-body-tertiary border-0"><i class="bi bi-person text-primary"></i></span>
+                                <input value="<%= obj.firstName %>" name="firstName" type="text" class="form-control form-control-lg bg-body-tertiary border-0 px-3" id="inputfirstName4" required />
+                              </div>
+                            </div>
+                            <div class="col-md-6 col-lg-4">
+                              <label for="inputlastName4" class="form-label small fw-bold text-uppercase text-muted ls-wide">Last Name</label>
+                              <div class="input-group">
+                                <span class="input-group-text bg-body-tertiary border-0"><i class="bi bi-person text-primary"></i></span>
+                                <input value="<%= obj.lastName %>" name="lastName" type="text" class="form-control form-control-lg bg-body-tertiary border-0 px-3" id="inputlastName4" required />
+                              </div>
+                            </div>
+                            <div class="col-md-12 col-lg-4">
+                              <div class="row g-4">
+                                <div class="col-6">
+                                  <label for="inputage4" class="form-label small fw-bold text-uppercase text-muted ls-wide">Age</label>
+                                  <input value="<%= obj.age %>" name="age" type="number" min="0" max="120" class="form-control form-control-lg bg-body-tertiary border-0 px-3" id="inputage4" />
+                                </div>
+                                <div class="col-6">
+                                  <label for="inputGender" class="form-label small fw-bold text-uppercase text-muted ls-wide">Gender</label>
+                                  <select name="gender" id="inputGender" class="form-select form-select-lg bg-body-tertiary border-0" required>
+                                    <option selected hidden disabled value="">Select</option>
+                                    <option <%= "Male" === obj.gender ? "selected" : "" %>>Male</option>
+                                    <option <%= "Female" === obj.gender ? "selected" : "" %>>Female</option>
+                                  </select>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Section: Contact & Social -->
+                        <div class="section-container mb-5">
+                          <div class="d-flex align-items-center mb-4 border-bottom pb-2">
+                            <div class="bg-secondary bg-opacity-10 text-secondary rounded-circle p-2 me-3">
+                              <i class="bi bi-envelope-at"></i>
+                            </div>
+                            <h5 class="mb-0 fw-bold">Contact & Communication</h5>
+                          </div>
+                          
+                          <div class="row g-4">
+                            <div class="col-md-6">
+                              <label for="inputemail4" class="form-label small fw-bold text-uppercase text-muted ls-wide">Email Address</label>
+                              <div class="input-group">
+                                <span class="input-group-text bg-body-tertiary border-0"><i class="bi bi-envelope text-info"></i></span>
+                                <input value="<%= obj.email %>" name="email" type="email" class="form-control form-control-lg bg-body-tertiary border-0 px-3" id="inputemail4" required />
+                              </div>
+                            </div>
+                            <div class="col-md-6">
+                              <label for="inputtele4" class="form-label small fw-bold text-uppercase text-muted ls-wide">Phone Number</label>
+                              <div class="input-group">
+                                <span class="input-group-text bg-body-tertiary border-0"><i class="bi bi-telephone text-success"></i></span>
+                                 <input value="<%= obj.phoneNumber %>" name="phoneNumber" type="text" class="form-control form-control-lg bg-body-tertiary border-0 px-3" id="inputtele4" />
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Section: Regional -->
+                        <div class="section-container mb-5">
+                          <div class="d-flex align-items-center mb-4 border-bottom pb-2">
+                            <div class="bg-secondary bg-opacity-10 text-secondary rounded-circle p-2 me-3">
+                              <i class="bi bi-geo-alt"></i>
+                            </div>
+                            <h5 class="mb-0 fw-bold">Regional Details</h5>
+                          </div>
+                          
+                          <div class="row g-4">
+                            <div class="col-12">
+                              <label for="inputCountry" class="form-label small fw-bold text-uppercase text-muted ls-wide">Country of Residence</label>
+                              <div class="input-group">
+                                <span class="input-group-text bg-body-tertiary border-0"><i class="bi bi-globe-americas text-warning"></i></span>
+                                <select name="country" id="inputCountry" class="form-select form-select-lg bg-body-tertiary border-0 px-3" required>
+                                  <option selected hidden disabled value="">Select Country</option>
+                                  <%  var country_list = ["Afghanistan","Albania","Algeria","Andorra","Angola","Anguilla","Antigua &amp; Barbuda","Argentina","Armenia","Aruba","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados","Belarus","Belgium","Belize","Benin","Bermuda","Bhutan","Bolivia","Bosnia &amp; Herzegovina","Botswana","Brazil","British Virgin Islands","Brunei","Bulgaria","Burkina Faso","Burundi","Cambodia","Cameroon","Cape Verde","Cayman Islands","Chad","Chile","China","Colombia","Congo","Cook Islands","Costa Rica","Cote D Ivoire","Croatia","Cruise Ship","Cuba","Cyprus","Czech Republic","Denmark","Djibouti","Dominica","Dominican Republic","Ecuador","Egypt","El Salvador","Equatorial Guinea","Estonia","Ethiopia","Falkland Islands","Faroe Islands","Fiji","Finland","France","French Polynesia","French West Indies","Gabon","Gambia","Georgia","Germany","Ghana","Gibraltar","Greece","Greenland","Grenada","Guam","Guatemala","Guernsey","Guinea","Guinea Bissau","Guyana","Haiti","Honduras","Hong Kong","Hungary","Iceland","India","Indonesia","Iran","Iraq","Ireland","Isle of Man","Israel","Italy","Jamaica","Japan","Jersey","Jordan","Kazakhstan","Kenya","Kuwait","Kyrgyz Republic","Laos","Latvia","Lebanon","Lesotho","Liberia","Libya","Liechtenstein","Lithuania","Luxembourg","Macau","Macedonia","Madagascar","Malawi","Malaysia","Maldives","Mali","Malta","Mauritania","Mauritius","Mexico","Moldova","Monaco","Mongolia","Montenegro","Montserrat","Morocco","Mozambique","Namibia","Nepal","Netherlands","Netherlands Antilles","New Caledonia","New Zealand","Nicaragua","Niger","Nigeria","Norway","Oman","Pakistan","Palestine","Panama","Papua New Guinea","Paraguay","Peru","Philippines","Poland","Portugal","Puerto Rico","Qatar","Reunion","Romania","Russia","Rwanda","Saint Pierre &amp; Miquelon","Samoa","San Marino","Satellite","Saudi Arabia","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Slovakia","Slovenia","South Africa","South Korea","Spain","Sri Lanka","St Kitts &amp; Nevis","St Lucia","St Vincent","St. Lucia","Sudan","Suriname","Swaziland","Sweden","Switzerland","Syria","Taiwan","Tajikistan","Tanzania","Thailand","Timor L'Este","Togo","Tonga","Trinidad &amp; Tobago","Tunisia","Turkey","Turkmenistan","Trinks &amp; Caicos","Uganda","Ukraine","United Arab Emirates","United Kingdom","Uruguay","Uzbekistan","Venezuela","Vietnam","Virgin Islands (US)","Yemen","Zambia","Zimbabwe"]; %>
+                                  <% country_list.forEach(item => { %>
+                                    <option  <%= item === obj.country ? "selected" : "" %> > <%= item %> </option>
+                                  <% }) %>
+                                </select>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Footer Actions -->
+                        <div class="col-12 mt-5 border-top pt-5">
+                          <div class="d-flex flex-wrap align-items-center gap-3">
+                            <button type="submit" class="btn btn-primary btn-lg px-5 py-3 shadow-sm fw-bold rounded-pill">
+                              <i class="bi bi-cloud-arrow-up me-2"></i>Apply Changes
+                            </button>
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#deleteCustomerModal" class="btn btn-outline-danger btn-lg px-4 py-3 rounded-pill fw-semibold border-2">
+                              <i class="bi bi-trash3 me-2"></i>Delete Customer
+                            </button>
+                            <a href="/home" class="btn btn-link link-secondary text-decoration-none ms-md-auto fw-semibold">
+                              <i class="bi bi-x-circle me-1"></i>Discard Changes
+                            </a>
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+
+                    <!-- Footer Trace -->
+                    <div class="bg-body-tertiary px-5 py-3 border-top d-flex justify-content-between align-items-center flex-wrap gap-2">
+                      <span class="text-muted extra-small">Customer Database Persistence Layer</span>
+                      <span class="text-muted extra-small">UUID: <code class="text-dark opacity-75"><%= obj._id %></code></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+        </section>
+
+        <!-- Modal -->
+        <div class="modal fade" id="deleteCustomerModal" tabindex="-1" aria-labelledby="deleteCustomerModalLabel"
+          aria-hidden="true">
+          <div class="modal-dialog">
+            <div class="modal-content text-start">
+              <div class="modal-header">
+                <h1 class="modal-title fs-5" id="deleteCustomerModalLabel">
+                  Confirm Deletion
+                </h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+              <div class="modal-body">
+                Are you sure you want to delete <b>
+                  <%= obj.firstName %>
+                    <%= obj.lastName %>
+                </b>? This action cannot be undone.
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                  Close
+                </button>
+                <form action="/edit/<%= obj._id %>?_method=DELETE" method="post">
+                  <button type="submit" class="btn btn-danger">
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+    </main>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/js/sidebars.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

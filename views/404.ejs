@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="auto">
+  <head>
+    <script src="/js/color-modes.js"></script>
+    <link
+      rel="stylesheet"
+      href="/bootstrap-icons-1.10.5/font/bootstrap-icons.min.css"
+    />
+    <link rel="shortcut icon" href="/img/ali.png" type="image/x-icon" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 - Page Not Found</title>
+
+    <link href="/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/dark-light.css" />
+    <link href="/css/sidebars.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/myStyle.css" />
+
+    <style>
+      .error-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        text-align: center;
+      }
+      .error-number {
+        font-size: 10rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 2rem;
+        background: linear-gradient(135deg, #0d6efd, #0dcaf0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .error-text {
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .error-desc {
+        color: var(--bs-secondary-color);
+        max-width: 500px;
+        margin-bottom: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <%- include('./Components/dark-light.ejs') %>
+
+    <main class="d-flex flex-nowrap">
+      <% if (locals.user) { %>
+        <%- include('./Components/sidebar.ejs', {currentPage: ""}) %>
+      <% } %>
+
+      <section class="w-100 position-relative">
+        <% if (locals.user) { %>
+          <%- include('./Components/navbar.ejs') %>
+        <% } %>
+
+        <div class="error-container <%= !locals.user ? 'mt-5' : '' %>">
+          <div class="error-number">404</div>
+          <h2 class="error-text">Oops! Page not found</h2>
+          <p class="error-desc">
+            The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
+          </p>
+          <a href="/" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm">
+            <i class="bi bi-house-door me-2"></i>Back to Home
+          </a>
+        </div>
+      </section>
+    </main>
+    <script src="/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/sidebars.js"></script>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

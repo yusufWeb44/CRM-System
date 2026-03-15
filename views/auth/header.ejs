@@ -1,0 +1,42 @@
+<header class="mb-auto">
+  <!-- align-items-center -->
+  <div class="d-flex justify-content-between  align-items-center">
+
+
+    <h3 class="float-md-start mb-0">
+      <a class="btn fs-2 text-white fw-bold pe-5" href="/">Nexus CRM</a>
+    </h3>
+  
+
+
+    <% if (user) { %>
+
+<div class="d-flex align-items-center">
+       <p class="m-0 me-2 text-white">Welcome : <%= user.username %></p>
+       <a class="fw-bold btn btn-light" href="/signout">Sign out</a>
+</div>
+
+    <% } else { %>
+  
+  
+    <nav class="nav nav-masthead justify-content-center float-md-end">
+ 
+      <% if (currentPage === "login") { %>
+        <a class="nav-link fw-bold py-1 px-0 mx-2 text-white active" href="/login">Log in</a>
+      <% } else { %>
+        <a class="nav-link fw-bold py-1 px-0 mx-2 text-white opacity-75" href="/login">Log in</a>
+      <% } %>
+
+      <% if (currentPage === "signup") { %>
+        <a class="nav-link fw-bold py-1 px-0 text-white active" href="/signup">Sign up</a>
+      <% } else { %>
+        <a class="nav-link fw-bold py-1 px-0 text-white opacity-75" href="/signup">Sign up</a>
+      <% } %>
+    </nav>
+
+    <%   } %>
+
+
+
+  </div>
+</header>
